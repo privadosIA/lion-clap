@@ -3,9 +3,9 @@
 # Without a comparison file the existing "Reproducibility" section is kept as it is.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-IMAGE="${CLAP_IMAGE:-mediaorquestator/clap:1}"
-WEIGHTS="${CLAP_WEIGHTS:-$HOME/Proyectos/mediaOrquestator/models/music/clap}"
-CKPT_OUT="${CLAP_CKPT_OUT:-$HOME/Proyectos/mediaOrquestator/models/music/clap-safetensors}"
+IMAGE="${CLAP_IMAGE:-veritmo/clap:1}"
+WEIGHTS="${CLAP_WEIGHTS:-$HOME/Proyectos/veritmo/models/music/clap}"
+CKPT_OUT="${CLAP_CKPT_OUT:-$HOME/Proyectos/veritmo/models/music/clap-safetensors}"
 FX=tests/fixtures
 previous="$(sed -n "/^## Reproducibility/,\$p" "$FX/MANIFEST.md" 2>/dev/null || true)"
 versions="$(tools/run_golden.sh noop 2>/dev/null)"

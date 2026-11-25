@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Golden run for LionClap.Net: dumps the reference fixtures of laion/clap-htsat-unfused.
 
-Runs inside mediaorquestator/clap:1 via tools/run_golden.sh (offline, CPU). See
+Runs inside veritmo/clap:1 via tools/run_golden.sh (offline, CPU). See
 openspec/changes/golden-reference-fixtures. Subcommands: checkpoint, frontend, htsat, text, roberta, classify, similarity.
 """
 

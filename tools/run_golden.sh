@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Runs tools/dump_reference.py <subcommand> inside the reference image, offline, CPU.
 # Usage: tools/run_golden.sh <checkpoint|frontend|htsat|text|roberta|classify|similarity|noop> [args...]
-# Env:   CLAP_WEIGHTS  host dir with hub/models--laion--clap-htsat-unfused (default ~/Proyectos/mediaOrquestator/models/music/clap)
-#        CLAP_CKPT_OUT host dir where model.safetensors is written, outside the repo (default ~/Proyectos/mediaOrquestator/models/music/clap-safetensors)
+# Env:   CLAP_WEIGHTS  host dir with hub/models--laion--clap-htsat-unfused (default ~/Proyectos/veritmo/models/music/clap)
+#        CLAP_CKPT_OUT host dir where model.safetensors is written, outside the repo (default ~/Proyectos/veritmo/models/music/clap-safetensors)
 #        FIXTURES_DIR  output dir of the fixtures inside the repo (default tests/fixtures)
 set -euo pipefail
 
-IMAGE="${CLAP_IMAGE:-mediaorquestator/clap:1}"
+IMAGE="${CLAP_IMAGE:-veritmo/clap:1}"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WEIGHTS="${CLAP_WEIGHTS:-$HOME/Proyectos/mediaOrquestator/models/music/clap}"
-CKPT_OUT="${CLAP_CKPT_OUT:-$HOME/Proyectos/mediaOrquestator/models/music/clap-safetensors}"
+WEIGHTS="${CLAP_WEIGHTS:-$HOME/Proyectos/veritmo/models/music/clap}"
+CKPT_OUT="${CLAP_CKPT_OUT:-$HOME/Proyectos/veritmo/models/music/clap-safetensors}"
 
 if [[ $# -lt 1 ]]; then
   echo "usage: $0 <checkpoint|frontend|htsat|text|roberta|classify|similarity|noop> [args...]" >&2

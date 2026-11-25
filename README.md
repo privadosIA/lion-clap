@@ -1,6 +1,6 @@
 # LionClap.Net
 
-> Part of [mediaOrquestator](https://orquestator.xuxo.net/), where it is the sound recognition of the server; examples of what the whole project makes are on its public page (es/en).
+> Part of [Veritmo](https://veritmo.xuxo.net/), where it is the sound recognition of the server; examples of what the whole project makes are on its public page (es/en).
 
 C# port (.NET 8 + [TorchSharp](https://github.com/dotnet/TorchSharp)) of [LAION-CLAP](https://github.com/LAION-AI/CLAP), inference only. It embeds audio and text into the same 512-dimensional space, so you can score how well an audio clip matches a list of text tags ("piano", "orchestral", "a recording of ambient music"…). It generates nothing.
 
@@ -15,11 +15,11 @@ It uses the Hugging Face weights [`laion/clap-htsat-unfused`](https://huggingfac
 | RoBERTa text branch | `src/LionClap.Net/Text/` | text encoder, projection and tokenizer ([Tokenizers.DotNet](https://github.com/ThinkTankAI/Tokenizers.DotNet)) |
 | Weights | `src/LionClap.Net/Weights/` | reads `model.safetensors` or the Hugging Face `pytorch_model.bin` directly, no conversion step |
 | Classification | `src/LionClap.Net/Classification/` | mean of the window embeddings against the tag embeddings, per category |
-| HTTP service | `src/LionClap.Service/` | `GET /health`, `POST /classify`, Swagger UI at `/docs`; drop-in for the Python `/opt/server.py` of `mediaorquestator/clap:1` |
+| HTTP service | `src/LionClap.Service/` | `GET /health`, `POST /classify`, Swagger UI at `/docs`; drop-in for the Python `/opt/server.py` of `veritmo/clap:1` |
 
 ## Parity with the reference
 
-Every stage is tested against fixtures produced by the Python reference (the Docker image `mediaorquestator/clap:1`, run once, offline). Criterion: fp32 `max_abs ≤ 1e-4` and `cos_sim ≥ 0.9999`. Measured on CPU:
+Every stage is tested against fixtures produced by the Python reference (the Docker image `veritmo/clap:1`, run once, offline). Criterion: fp32 `max_abs ≤ 1e-4` and `cos_sim ≥ 0.9999`. Measured on CPU:
 
 | stage | max_abs | cos_sim |
 |---|---|---|
@@ -105,23 +105,23 @@ The CPU path is the verified one. `--device cuda` runs the same code with a CUDA
 
 Depends on `musicgen-core` (shared code) and follows the original LAION-CLAP. Used by `veritmo`, which starts it as a service.
 
-| Repository | What it is |
-|---|---|
-| [`veritmo`](https://github.com/privadosIA/veritmo) | The server: the HTTP API and its contract, the pipelines (video, images, music), the run history and the music services it starts. |
-| [`dashboards-labs`](https://github.com/privadosIA/dashboards-labs) | The dashboards (Angular) that talk to the server through its OpenAPI contract. |
-| [`heartmula`](https://github.com/privadosIA/heartmula) | C# (.NET 8 + TorchSharp) port of [heartlib](https://github.com/HeartMuLa/heartlib): the HeartMuLa song generator, run by the server as a service. |
-| [`DiffRhythm2`](https://github.com/privadosIA/DiffRhythm2) | C# port of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2): a diffusion model that writes a whole song. |
-| [`lion-clap`](https://github.com/privadosIA/lion-clap) (this repository) | C# port of [LAION-CLAP](https://github.com/LAION-AI/CLAP): audio and text embeddings, used to recognise songs. |
-| [`musicgen-core`](https://github.com/privadosIA/musicgen-core) | The TorchSharp building blocks shared by the five ports. |
-| [`triposr`](https://github.com/privadosIA/triposr) | C# port of [TripoSR](https://github.com/VAST-AI-Research/TripoSR): one picture in, one 3D model (`.glb`) out; makes the models of the *models3d* category (MIT original). |
-| [`stable-fast-3d`](https://github.com/privadosIA/stable-fast-3d) | C# port of [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d): one picture in, one textured 3D model (`.glb`) out. **Under the Stability AI Community License, not Apache-2.0** (free for research and non-commercial use, and for commercial use under US$1M of yearly revenue). |
-| [`forms-lib`](https://github.com/privadosIA/forms-lib) | `@core/dynamic-forms`, the Angular library that draws forms and tables from JSON. |
+| Repository | What it is | Licence |
+|---|---|---|
+| [`veritmo`](https://github.com/privadosIA/veritmo) | The server: the HTTP API and its contract, the pipelines (video, images, music, 3D), the run history and the services it starts. | Apache-2.0 |
+| [`dashboards-labs`](https://github.com/privadosIA/dashboards-labs) | The dashboards (Angular) that talk to the server through its OpenAPI contract. | Apache-2.0 |
+| [`forms-lib`](https://github.com/privadosIA/forms-lib) | `@core/dynamic-forms`, the Angular library that draws forms and tables from JSON. | Apache-2.0 |
+| [`heartmula`](https://github.com/privadosIA/heartmula) | C# (.NET 8 + TorchSharp) port of [heartlib](https://github.com/HeartMuLa/heartlib): the HeartMuLa song generator, run by the server as a service. | Apache-2.0 |
+| [`DiffRhythm2`](https://github.com/privadosIA/DiffRhythm2) | C# port of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2): a diffusion model that writes a whole song. | Apache-2.0 |
+| [`lion-clap`](https://github.com/privadosIA/lion-clap) (this repository) | C# port of [LAION-CLAP](https://github.com/LAION-AI/CLAP): audio and text embeddings, used to recognise songs. | Apache-2.0 |
+| [`musicgen-core`](https://github.com/privadosIA/musicgen-core) | The TorchSharp building blocks shared by the five ports. | Apache-2.0 |
+| [`triposr`](https://github.com/privadosIA/triposr) | C# port of [TripoSR](https://github.com/VAST-AI-Research/TripoSR): one picture in, one 3D model (`.glb`) out. | Apache-2.0 |
+| [`stable-fast-3d`](https://github.com/privadosIA/stable-fast-3d) | C# port of [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d): one picture in, one textured 3D model (`.glb`) out. | **Stability AI Community License — not Apache-2.0**: free for research and non-commercial use and under US$1M of yearly revenue (register with Stability AI), a commercial licence above |
 
 The links are to the public copies of these repositories. The third-party tools, models and libraries they build on, with their licenses, are listed in [THIRD_PARTY.md](https://github.com/privadosIA/veritmo/blob/main/THIRD_PARTY.md).
 
 ## License
 
-Apache 2.0 (see [LICENSE](LICENSE)). This is a port of work by other people; see the origin and licences of the original and of the weights in the sections above and, for the whole set, in the mediaOrquestator `dotnet/THIRD_PARTY.md`.
+Apache 2.0 (see [LICENSE](LICENSE)). This is a port of work by other people; see the origin and licences of the original and of the weights in the sections above and, for the whole set, in the Veritmo `dotnet/THIRD_PARTY.md`.
 
 This licence covers the code of this repository. The model weights (`laion/clap-htsat-unfused`) are downloaded from their publisher and are under their own licence: see the model card.
 

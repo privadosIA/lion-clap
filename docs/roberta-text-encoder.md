@@ -38,7 +38,7 @@ Module and field names equal the checkpoint keys (`text_model.encoder.layer.N.at
 Gated tests (`[RequiresCheckpoint]`) read `CLAP_CKPT`: a directory with `model.safetensors`, `config.json` and `tokenizer.json`, written by the golden run (`tools/golden_all.sh`, or `tools/run_golden.sh checkpoint`), never inside the repo. Without it they are reported as skipped with the reason.
 
 ```bash
-CLAP_CKPT=~/Proyectos/mediaOrquestator/models/music/clap-safetensors dotnet test LionClap.Net.sln -p:TorchBackend=cpu
+CLAP_CKPT=~/Proyectos/veritmo/models/music/clap-safetensors dotnet test LionClap.Net.sln -p:TorchBackend=cpu
 ```
 
 ## Parity (CPU fp32, against the golden run in `tests/fixtures/`)

@@ -1,13 +1,13 @@
 # The HTTP service
 
-`lionclap-service` (project `src/LionClap.Service`) scores an audio clip against text tags with CLAP. It is the same interface as the Python service `/opt/server.py` of the image `mediaorquestator/clap:1`, so the orchestrator (mediaOrquestator) uses it as an **external engine** (a host and a port) with no change on its side, and any other program can use it with `curl` or an HTTP client. Open `http://HOST:PORT/docs` for the interactive page (Swagger UI, bundled, works offline); the machine-readable description is `http://HOST:PORT/openapi.yaml`.
+`lionclap-service` (project `src/LionClap.Service`) scores an audio clip against text tags with CLAP. It is the same interface as the Python service `/opt/server.py` of the image `veritmo/clap:1`, so the orchestrator (Veritmo) uses it as an **external engine** (a host and a port) with no change on its side, and any other program can use it with `curl` or an HTTP client. Open `http://HOST:PORT/docs` for the interactive page (Swagger UI, bundled, works offline); the machine-readable description is `http://HOST:PORT/openapi.yaml`.
 
 It speaks plain HTTP and is meant for localhost or a trusted network. Put a reverse proxy in front of it if it must be reached from elsewhere, and set a token.
 
 ## Start it
 
 ```bash
-scripts/run-service.sh --model ~/Proyectos/mediaOrquestator/models/music/clap --port 8789
+scripts/run-service.sh --model ~/Proyectos/veritmo/models/music/clap --port 8789
 # lionclap service 1 listening on :8789 (weights: /home/me/.../clap)
 ```
 
@@ -15,7 +15,7 @@ or, without the script:
 
 ```bash
 dotnet build src/LionClap.Service -c Release                 # add -p:TorchBackend=cuda-linux for a GPU build
-CLAP_CKPT=~/Proyectos/mediaOrquestator/models/music/clap dotnet src/LionClap.Service/bin/Release/net8.0/lionclap-service.dll
+CLAP_CKPT=~/Proyectos/veritmo/models/music/clap dotnet src/LionClap.Service/bin/Release/net8.0/lionclap-service.dll
 ```
 
 | variable | default | meaning |
