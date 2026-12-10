@@ -1,6 +1,6 @@
 # LionClap.Net
 
-C# port (.NET 8 + TorchSharp) of LAION-CLAP, inference only. It embeds audio and text into the same 512-dimensional space, so you can score how well an audio clip matches a list of text tags. It uses the Hugging Face weights `laion/clap-htsat-unfused` and needs no Python at runtime.
+C# port (.NET 10 + TorchSharp) of LAION-CLAP, inference only. It embeds audio and text into the same 512-dimensional space, so you can score how well an audio clip matches a list of text tags. It uses the Hugging Face weights `laion/clap-htsat-unfused` and needs no Python at runtime.
 
 ## Articles
 

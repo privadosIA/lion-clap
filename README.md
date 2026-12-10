@@ -2,7 +2,7 @@
 
 > Part of [Veritmo](https://veritmo.xuxo.net/), where it is the sound recognition of the server; examples of what the whole project makes are on its public page (es/en).
 
-C# port (.NET 8 + [TorchSharp](https://github.com/dotnet/TorchSharp)) of [LAION-CLAP](https://github.com/LAION-AI/CLAP), inference only. It embeds audio and text into the same 512-dimensional space, so you can score how well an audio clip matches a list of text tags ("piano", "orchestral", "a recording of ambient music"…). It generates nothing.
+C# port (.NET 10 + [TorchSharp](https://github.com/dotnet/TorchSharp)) of [LAION-CLAP](https://github.com/LAION-AI/CLAP), inference only. It embeds audio and text into the same 512-dimensional space, so you can score how well an audio clip matches a list of text tags ("piano", "orchestral", "a recording of ambient music"…). It generates nothing.
 
 It uses the Hugging Face weights [`laion/clap-htsat-unfused`](https://huggingface.co/laion/clap-htsat-unfused) (HTSAT-tiny audio encoder + RoBERTa-base text encoder, two projection MLPs, L2 normalisation), following the `transformers` `ClapModel`. **No Python at runtime**: the library, the service, the tests and the build are C# and shell only.
 
@@ -31,7 +31,7 @@ On the golden requests the service answers with the same tags, the same order an
 
 ## Quick start
 
-You need the .NET 8 SDK (or newer) and the weights directory (the Hugging Face cache holding `pytorch_model.bin`, `config.json` and `tokenizer.json`, or a flat directory with `model.safetensors` and `tokenizer.json`). The weights are never in this repository and nothing is downloaded.
+You need the .NET 10 SDK and the weights directory (the Hugging Face cache holding `pytorch_model.bin`, `config.json` and `tokenizer.json`, or a flat directory with `model.safetensors` and `tokenizer.json`). The weights are never in this repository and nothing is downloaded.
 
 ```bash
 # build (TorchBackend: cpu | cuda-linux | cuda-windows)
@@ -110,7 +110,7 @@ Depends on `musicgen-core` (shared code) and follows the original LAION-CLAP. Us
 | [`veritmo`](https://github.com/privadosIA/veritmo) | The server: the HTTP API and its contract, the pipelines (video, images, music, 3D), the run history and the services it starts. | Apache-2.0 |
 | [`dashboards-labs`](https://github.com/privadosIA/dashboards-labs) | The dashboards (Angular) that talk to the server through its OpenAPI contract. | Apache-2.0 |
 | [`forms-lib`](https://github.com/privadosIA/forms-lib) | `@core/dynamic-forms`, the Angular library that draws forms and tables from JSON. | Apache-2.0 |
-| [`heartmula`](https://github.com/privadosIA/heartmula) | C# (.NET 8 + TorchSharp) port of [heartlib](https://github.com/HeartMuLa/heartlib): the HeartMuLa song generator, run by the server as a service. | Apache-2.0 |
+| [`heartmula`](https://github.com/privadosIA/heartmula) | C# (.NET 10 + TorchSharp) port of [heartlib](https://github.com/HeartMuLa/heartlib): the HeartMuLa song generator, run by the server as a service. | Apache-2.0 |
 | [`DiffRhythm2`](https://github.com/privadosIA/DiffRhythm2) | C# port of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2): a diffusion model that writes a whole song. | Apache-2.0 |
 | [`lion-clap`](https://github.com/privadosIA/lion-clap) (this repository) | C# port of [LAION-CLAP](https://github.com/LAION-AI/CLAP): audio and text embeddings, used to recognise songs. | Apache-2.0 |
 | [`musicgen-core`](https://github.com/privadosIA/musicgen-core) | The TorchSharp building blocks shared by the five ports. | Apache-2.0 |

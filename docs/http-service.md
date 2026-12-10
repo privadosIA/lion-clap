@@ -15,7 +15,7 @@ or, without the script:
 
 ```bash
 dotnet build src/LionClap.Service -c Release                 # add -p:TorchBackend=cuda-linux for a GPU build
-CLAP_CKPT=~/Proyectos/veritmo/models/music/clap dotnet src/LionClap.Service/bin/Release/net8.0/lionclap-service.dll
+CLAP_CKPT=~/Proyectos/veritmo/models/music/clap dotnet src/LionClap.Service/bin/Release/net10.0/lionclap-service.dll
 ```
 
 | variable | default | meaning |

@@ -52,7 +52,7 @@ done
 
 [[ "$port" =~ ^[0-9]+$ ]] && (( port >= 1 && port <= 65535 )) || die "the port must be a number from 1 to 65535, got '$port'"
 [[ "$device" =~ ^(cpu|cuda|cuda:[0-9]+)$ ]] || die "the device must be cpu, cuda or cuda:N, got '$device'"
-command -v dotnet >/dev/null || die "dotnet is not installed (the .NET 8 runtime or SDK is needed)"
+command -v dotnet >/dev/null || die "dotnet is not installed (the .NET 10 runtime or SDK is needed)"
 
 # The weights: warn (the service itself reports it too at /health). Formats and layouts are the ones of the service's locator.
 found=0
@@ -69,7 +69,7 @@ fi
 
 # Build when needed, with the backend the device asks for.
 backend=cpu; [[ "$device" == cuda* ]] && backend=cuda-linux
-out="$root/src/LionClap.Service/bin/Release/net8.0"
+out="$root/src/LionClap.Service/bin/Release/net10.0"
 dll="${LIONCLAP_SERVICE_DLL:-$out/lionclap-service.dll}"
 marker="$out/.torch-backend"
 if [[ -z "${LIONCLAP_SERVICE_DLL:-}" ]] && { (( rebuild )) || [[ ! -f "$dll" ]] || [[ "$(cat "$marker" 2>/dev/null)" != "$backend" ]]; }; then
